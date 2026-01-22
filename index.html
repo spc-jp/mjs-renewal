@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MJS ダーツレンタル</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<!-- Noto Sans JP を追加して日本語フォントを最適化 -->
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#A72B2A",
+                        "background-light": "#ECECEC",
+                        "background-dark": "#000000",
+                        "surface-dark": "#0a0a0a",
+                        "accent-gold": "#FFD700",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "Noto Sans JP", "sans-serif"],
+                        "body": ["Noto Sans JP", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-[#ECECEC] font-display antialiased selection:bg-primary selection:text-white pb-24">
+<!-- Top App Bar -->
+<nav class="sticky top-0 z-40 w-full backdrop-blur-md bg-background-dark/80 border-b border-primary/20">
+<div class="flex items-center justify-between px-4 py-3 max-w-md mx-auto w-full">
+<div class="flex items-center gap-2">
+<!-- ロゴ画像 -->
+<img alt="MJS Logo" class="h-10 w-auto object-contain" src="rogo.jpg"/>
+</div>
+<button class="text-[#ECECEC] hover:text-primary transition-colors flex items-center justify-center p-1">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-[640px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Dimly lit bar with neon lights and darts machine background" class="w-full h-full object-cover opacity-90" data-alt="Dimly lit bar with neon lights and darts machine background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqSJL7SUWKvMNgctigZW5L8UGQKk7OEwnq3nlDJ_C2bhNF78jzG7bo4v2qkGBM2qOQrSv-bOxMA4xEaQ-b4N6SIdzJXN9S-8_j8GfF5-rtRT0OnsS9XAlbrB2HWGP6GcrwKaRg6zdXShzWPkDFVrcmqliDunVN1yhCK2D-ON5yl8PqIHzLzuTHkNZJN2_XxkpaEWpt0h6CEx_6eoiT51frgFptjmcCszeh3jY3iSZnJpyDHppiuH9Iw-AFts3AKy_2nC8UGcKWNnll"/>
+<div class="absolute inset-0 bg-gradient-to-b from-background-dark/10 via-background-dark/40 to-background-dark"></div>
+</div>
+<div class="relative z-10 px-6 text-center flex flex-col items-center gap-6 max-w-lg mx-auto mt-[-40px]">
+<div class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary/20 border border-primary/50 backdrop-blur-sm shadow-[0_0_15px_rgba(167,43,42,0.4)]">
+<span class="text-primary text-xs font-bold uppercase tracking-wider">収益アップの切り札</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-black text-[#ECECEC] leading-tight tracking-tight drop-shadow-2xl">
+                ダーツ導入で<br/>お店を<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-red-400">「遊べるバー」</span>に
+</h1>
+<p class="text-[#ECECEC]/90 text-base md:text-lg font-medium leading-relaxed max-w-xs mx-auto drop-shadow-md bg-black/30 p-2 rounded-lg backdrop-blur-sm">
+                夜の売り上げを伸ばす最も簡単な方法。<br/>空いているテーブルを、熱気あるプレイスポットに変えましょう。
+            </p>
+<button class="group relative px-8 py-3.5 bg-primary hover:bg-primary/90 text-[#ECECEC] rounded-full font-bold text-lg shadow-[0_0_20px_rgba(167,43,42,0.4)] transition-all hover:shadow-[0_0_30px_rgba(167,43,42,0.6)] hover:-translate-y-0.5 mt-2">
+<span class="relative z-10 flex items-center gap-2">
+                    プランを見る
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform text-sm font-bold">arrow_forward</span>
+</span>
+</button>
+</div>
+</header>
+<!-- Pain Points Section -->
+<section class="px-4 py-8 w-full max-w-md mx-auto">
+<h2 class="text-2xl font-bold text-[#ECECEC] text-center mb-8">こんなお悩みありませんか？</h2>
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-dark border border-primary/20 hover:border-primary/50 transition-colors shadow-lg shadow-black/50">
+<div class="shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary border border-primary/30">
+<span class="material-symbols-outlined text-xl">trending_down</span>
+</div>
+<div>
+<h3 class="text-[#ECECEC] font-bold text-lg mb-1">売上が安定しない</h3>
+<p class="text-[#ECECEC]/70 text-sm">特に平日の夜など、客足が読めず売上が変動しやすい。</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-dark border border-primary/20 hover:border-primary/50 transition-colors shadow-lg shadow-black/50">
+<div class="shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary border border-primary/30">
+<span class="material-symbols-outlined text-xl">sentiment_dissatisfied</span>
+</div>
+<div>
+<h3 class="text-[#ECECEC] font-bold text-lg mb-1">お店に活気がない</h3>
+<p class="text-[#ECECEC]/70 text-sm">シーンとした静かな雰囲気で、お客様が早めに帰ってしまう。</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-dark border border-primary/20 hover:border-primary/50 transition-colors shadow-lg shadow-black/50">
+<div class="shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary border border-primary/30">
+<span class="material-symbols-outlined text-xl">local_bar</span>
+</div>
+<div>
+<h3 class="text-[#ECECEC] font-bold text-lg mb-1">1杯だけで退店</h3>
+<p class="text-[#ECECEC]/70 text-sm">ドリンク1杯で帰ってしまい、なかなか客単価が伸びない。</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Service Intro -->
+<section class="px-4 py-8 w-full bg-surface-dark border-y border-primary/10">
+<div class="max-w-md mx-auto">
+<div class="flex flex-col gap-6">
+<div class="w-full aspect-video rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)] ring-1 ring-primary/20">
+<img alt="Close up of an electronic darts board with glowing numbers" class="w-full h-full object-cover" data-alt="Close up of an electronic darts board with glowing numbers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgrX0omg2wZNPL-XCtjlNtLCF8rZsHJBpzArADqdFA7RXf22jhsarzAxH5Ux-k8XyTdVoonmYsMFZETVfcex1vfKIMtBd9wsRXK0ulRlwy3PDfpnXtxpbJXqalX0OFS3sPEBCNcKSJfZcpFIwwulDY1pCQGmmMOnN8U8wp778wG8FdLe-qit8o_fOYh8lhJa-EdcTBaGPI22-edz8xB7GuNXNDNsxZsb_90fxl5wXGZJSwmqh9BDgYZjHFLE9Nh8joeb4EhzegoIsk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex items-end p-4">
+<span class="text-[#ECECEC] font-bold text-lg drop-shadow-md border-l-4 border-primary pl-3">MJS ダーツレンタルシリーズ</span>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<h2 class="text-2xl font-bold text-[#ECECEC] leading-tight">究極のエンターテインメント<br/>ソリューション</h2>
+<p class="text-[#ECECEC]/70 leading-relaxed">
+                        空きスペースを収益源に。初期投資ゼロで、高性能電子ダーツマシンを導入できます。設置から運用までフルサポート。
+                    </p>
+<ul class="flex flex-col gap-3 mt-2">
+<li class="flex items-center gap-3 text-[#ECECEC]/80">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="font-medium">プロ仕様の高性能マシン</span>
+</li>
+<li class="flex items-center gap-3 text-[#ECECEC]/80">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="font-medium">オンラインランキング対応</span>
+</li>
+<li class="flex items-center gap-3 text-[#ECECEC]/80">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="font-medium">安心の24時間サポート</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Benefits Grid -->
+<section class="px-4 py-12 w-full max-w-md mx-auto">
+<h2 class="text-2xl font-bold text-[#ECECEC] text-center mb-8">オーナー様に選ばれる理由</h2>
+<div class="grid grid-cols-2 gap-4">
+<!-- Benefit 1 -->
+<div class="p-5 bg-surface-dark rounded-xl border border-primary/20 flex flex-col items-center text-center gap-3 shadow-lg shadow-black/50">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-1 border border-primary/30">
+<span class="material-symbols-outlined text-2xl">schedule</span>
+</div>
+<h3 class="text-[#ECECEC] font-bold text-base leading-tight">滞在時間の延長</h3>
+<p class="text-xs text-[#ECECEC]/60">平均滞在時間が<br/><span class="text-primary font-bold">約40分増加</span></p>
+</div>
+<!-- Benefit 2 -->
+<div class="p-5 bg-surface-dark rounded-xl border border-primary/20 flex flex-col items-center text-center gap-3 shadow-lg shadow-black/50">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-1 border border-primary/30">
+<span class="material-symbols-outlined text-2xl">liquor</span>
+</div>
+<h3 class="text-[#ECECEC] font-bold text-base leading-tight">ドリンク注文増</h3>
+<p class="text-xs text-[#ECECEC]/60">追加オーダー率が<br/><span class="text-primary font-bold">約20%アップ</span></p>
+</div>
+<!-- Benefit 3 -->
+<div class="p-5 bg-surface-dark rounded-xl border border-primary/20 flex flex-col items-center text-center gap-3 shadow-lg shadow-black/50">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-1 border border-primary/30">
+<span class="material-symbols-outlined text-2xl">group</span>
+</div>
+<h3 class="text-[#ECECEC] font-bold text-base leading-tight">新規客の獲得</h3>
+<p class="text-xs text-[#ECECEC]/60">ダーツ目当ての<br/>常連やチームを誘致</p>
+</div>
+<!-- Benefit 4 -->
+<div class="p-5 bg-surface-dark rounded-xl border border-primary/20 flex flex-col items-center text-center gap-3 shadow-lg shadow-black/50">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-1 border border-primary/30">
+<span class="material-symbols-outlined text-2xl">savings</span>
+</div>
+<h3 class="text-[#ECECEC] font-bold text-base leading-tight">リスクゼロ</h3>
+<p class="text-xs text-[#ECECEC]/60">初期費用なし。<br/>売上シェア方式で安心。</p>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-12 w-full bg-[#000000]">
+<h2 class="text-2xl font-bold text-[#ECECEC] text-center mb-8 px-4">導入店オーナー様の声</h2>
+<div class="max-w-md mx-auto px-4 grid grid-cols-2 gap-3">
+<!-- Card 1 -->
+<div class="bg-surface-dark p-4 rounded-xl border border-primary/20 flex flex-col gap-3 shadow-lg shadow-black/50">
+<div class="flex items-center gap-3">
+<img alt="Male bar owner avatar" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/50" data-alt="Male bar owner avatar smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbjQjmjs184cVpszEZJj56EwKsQNb_vEuNRuaEznegV3_dIyhpkjHz7sfR-jYOv7nqwkmVXGo4WA4MTKjEa1UODNb2TASobXeRVzMGYwvXdmTVhl_el1hOr3unQbDdn-e-ESWqs6LNgsQvciipggkz_MMz7OHpBhEaXz3WKzF4b8BP65ZGdHTZRwXLu0N4EM-AV3UDg_SXh1uyiUnBm61kynvmdDG4Iotu0cn3oMP3A9CM9B4YJEW3SD4fex9VuYRfx5nzMojNfENt"/>
+<div>
+<p class="text-[#ECECEC] font-bold text-xs">田中 健司 様</p>
+<p class="text-primary text-[10px] font-medium leading-tight">Bar Blue オーナー</p>
+</div>
+</div>
+<p class="text-[#ECECEC]/80 text-xs leading-relaxed">「金曜の夜が激変。ダーツ大会目当てのお客様が増えました。」</p>
+<div class="flex text-primary text-xs mt-auto">
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-dark p-4 rounded-xl border border-primary/20 flex flex-col gap-3 shadow-lg shadow-black/50">
+<div class="flex items-center gap-3">
+<img alt="Female restaurant manager avatar" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/50" data-alt="Female restaurant manager avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUPZI-izoNT4N_zUupeuJmksDSvG8D17-xUyFkYz1vyvKYiYTmcS1Oi_oO7uHRGhIPsS_OPqo5ECQfmucVAj5kUdAmCwjBoN6kETd68x7BiMbnVijgyceM8nL-Jd1eMrHrKjhWclVvBago_KlQfXiFPRuAG1sgQCvQJTPxN-gowYogmtMXgkEECY03sqrc1WJtdVjM9YLxxO25harGKwKjbeCVptyT1PXJSSPqn6nR2sRhO39IcPB_D8aiqPSq04eamX8P8TT8c-Po"/>
+<div>
+<p class="text-[#ECECEC] font-bold text-xs">佐藤 由美 様</p>
+<p class="text-primary text-[10px] font-medium leading-tight">The Spot 店長</p>
+</div>
+</div>
+<p class="text-[#ECECEC]/80 text-xs leading-relaxed">「初期費用ゼロなので、リスクなく導入できて助かりました。」</p>
+<div class="flex text-primary text-xs mt-auto">
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-dark p-4 rounded-xl border border-primary/20 flex flex-col gap-3 shadow-lg shadow-black/50">
+<div class="flex items-center gap-3">
+<img alt="Male bar owner avatar 2" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/50" data-alt="Male bar owner avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbjQjmjs184cVpszEZJj56EwKsQNb_vEuNRuaEznegV3_dIyhpkjHz7sfR-jYOv7nqwkmVXGo4WA4MTKjEa1UODNb2TASobXeRVzMGYwvXdmTVhl_el1hOr3unQbDdn-e-ESWqs6LNgsQvciipggkz_MMz7OHpBhEaXz3WKzF4b8BP65ZGdHTZRwXLu0N4EM-AV3UDg_SXh1uyiUnBm61kynvmdDG4Iotu0cn3oMP3A9CM9B4YJEW3SD4fex9VuYRfx5nzMojNfENt"/>
+<div>
+<p class="text-[#ECECEC] font-bold text-xs">高橋 誠 様</p>
+<p class="text-primary text-[10px] font-medium leading-tight">Dining K 店長</p>
+</div>
+</div>
+<p class="text-[#ECECEC]/80 text-xs leading-relaxed">「デッドスペースだった壁際が、今では一番の稼ぎ頭です。」</p>
+<div class="flex text-primary text-xs mt-auto">
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-dark p-4 rounded-xl border border-primary/20 flex flex-col gap-3 shadow-lg shadow-black/50">
+<div class="flex items-center gap-3">
+<img alt="Female restaurant owner avatar 2" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/50" data-alt="Female restaurant manager avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUPZI-izoNT4N_zUupeuJmksDSvG8D17-xUyFkYz1vyvKYiYTmcS1Oi_oO7uHRGhIPsS_OPqo5ECQfmucVAj5kUdAmCwjBoN6kETd68x7BiMbnVijgyceM8nL-Jd1eMrHrKjhWclVvBago_KlQfXiFPRuAG1sgQCvQJTPxN-gowYogmtMXgkEECY03sqrc1WJtdVjM9YLxxO25harGKwKjbeCVptyT1PXJSSPqn6nR2sRhO39IcPB_D8aiqPSq04eamX8P8TT8c-Po"/>
+<div>
+<p class="text-[#ECECEC] font-bold text-xs">鈴木 愛 様</p>
+<p class="text-primary text-[10px] font-medium leading-tight">Club Z オーナー</p>
+</div>
+</div>
+<p class="text-[#ECECEC]/80 text-xs leading-relaxed">「メンテナンスの手間がないのが本当に楽。スタッフも接客に集中できます。」</p>
+<div class="flex text-primary text-xs mt-auto">
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+<span class="material-symbols-outlined fill-current" style="font-size: 14px;">star</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="px-4 py-12 w-full max-w-md mx-auto">
+<h2 class="text-2xl font-bold text-[#ECECEC] text-center mb-2">料金プラン</h2>
+<p class="text-center text-[#ECECEC]/70 mb-8 text-sm">リスクなしで始められるパートナープラン</p>
+<div class="relative bg-gradient-to-b from-primary/50 to-background-dark rounded-2xl p-0.5 shadow-2xl shadow-primary/20">
+<!-- Badge -->
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary to-red-600 text-[#ECECEC] font-bold px-4 py-1 rounded-full text-xs shadow-lg uppercase tracking-wider z-10 whitespace-nowrap">
+                一番人気
+            </div>
+<div class="bg-surface-dark rounded-[14px] p-6 flex flex-col gap-6 backdrop-blur-sm h-full border border-primary/20">
+<div class="text-center pt-2">
+<p class="text-[#ECECEC]/70 text-sm font-bold uppercase tracking-widest mb-2">初期費用</p>
+<div class="text-5xl font-black text-[#ECECEC] flex items-center justify-center gap-1 drop-shadow-lg">
+<span class="text-3xl font-bold">¥</span>0
+                    </div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/5">
+<span class="text-[#ECECEC]/80 text-sm">マシンレンタル料</span>
+<span class="text-[#ECECEC] font-bold text-sm">込み</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/5">
+<span class="text-[#ECECEC]/80 text-sm">設置費用</span>
+<span class="text-[#ECECEC] font-bold text-sm">無料</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/5">
+<span class="text-[#ECECEC]/80 text-sm">メンテナンス</span>
+<span class="text-[#ECECEC] font-bold text-sm">無料</span>
+</div>
+</div>
+<div class="bg-primary/10 border border-primary/30 p-4 rounded-lg text-center">
+<p class="text-primary text-sm font-bold mb-1">売上シェアモデル</p>
+<p class="text-primary/70 text-xs">インカム（売上）の一部を還元します。</p>
+</div>
+</div>
+</div>
+<!-- Trust Logos Placeholder -->
+<div class="mt-8 flex justify-center gap-8 opacity-30 grayscale">
+<!-- Using generic shapes as placeholders for partner logos -->
+<div class="h-6 w-16 bg-[#ECECEC] rounded-sm"></div>
+<div class="h-6 w-16 bg-[#ECECEC] rounded-sm"></div>
+<div class="h-6 w-16 bg-[#ECECEC] rounded-sm"></div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="px-4 py-12 w-full max-w-md mx-auto mb-10">
+<h2 class="text-2xl font-bold text-[#ECECEC] mb-6">よくある質問</h2>
+<div class="space-y-3">
+<details class="group bg-surface-dark rounded-lg open:bg-surface-dark/80 transition-colors border border-primary/20">
+<summary class="flex cursor-pointer items-center justify-between p-4 font-medium text-[#ECECEC] list-none">
+<span>設置にはどのくらいのスペースが必要ですか？</span>
+<span class="transition group-open:rotate-180 material-symbols-outlined">expand_more</span>
+</summary>
+<div class="px-4 pb-4 text-[#ECECEC]/70 text-sm leading-relaxed">
+                    マシン1台につき、幅約1メートル、奥行き約3メートルのスペースを推奨しております。詳細な寸法については、お気軽にお問い合わせください。
+                </div>
+</details>
+<details class="group bg-surface-dark rounded-lg open:bg-surface-dark/80 transition-colors border border-primary/20">
+<summary class="flex cursor-pointer items-center justify-between p-4 font-medium text-[#ECECEC] list-none">
+<span>契約期間の縛りはありますか？</span>
+<span class="transition group-open:rotate-180 material-symbols-outlined">expand_more</span>
+</summary>
+<div class="px-4 pb-4 text-[#ECECEC]/70 text-sm leading-relaxed">
+                    標準契約期間は12ヶ月ですが、お店の状況に合わせた柔軟なトライアル期間もご用意しています。まずはお試し導入も可能です。
+                </div>
+</details>
+<details class="group bg-surface-dark rounded-lg open:bg-surface-dark/80 transition-colors border border-primary/20">
+<summary class="flex cursor-pointer items-center justify-between p-4 font-medium text-[#ECECEC] list-none">
+<span>故障した場合はどうなりますか？</span>
+<span class="transition group-open:rotate-180 material-symbols-outlined">expand_more</span>
+</summary>
+<div class="px-4 pb-4 text-[#ECECEC]/70 text-sm leading-relaxed">
+                    フルメンテナンスサポートが付いています。万が一の故障時はホットラインにご連絡いただければ、48時間以内に修理または交換対応いたします。
+                </div>
+</details>
+</div>
+</section>
+<!-- Sticky Footer -->
+<div class="fixed bottom-0 left-0 w-full z-50 p-4 pb-6 backdrop-blur-xl bg-background-dark/90 border-t border-primary/20">
+<div class="max-w-md mx-auto flex gap-3">
+<button class="flex-1 flex flex-col items-center justify-center py-3 px-4 rounded-xl bg-[#06C755] text-white font-bold hover:bg-[#06C755]/90 transition-colors active:scale-95 duration-100 border border-transparent">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">chat_bubble</span>
+<span class="text-sm">LINEで相談</span>
+</div>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center py-3 px-4 rounded-xl bg-primary text-[#ECECEC] font-bold hover:bg-primary/90 transition-colors shadow-[0_0_15px_rgba(167,43,42,0.4)] active:scale-95 duration-100">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">mail</span>
+<span class="text-sm">お問い合わせ</span>
+</div>
+</button>
+</div>
+</div>
+</body></html>
